@@ -73,6 +73,18 @@ def read_features(directory):
 
 def train(args):
     event, games, hashes, source_games, training_ids, validation_ids = read_features(args.data_dir)
+    if args.validation_dir is not None:
+        if validation_ids:
+            raise ValueError("Use either validation_files in labels.json or --validation-dir")
+        val_event, val_games, val_hashes, val_source_games, validation_ids, nested_val = read_features(args.validation_dir)
+        if nested_val or val_event != event:
+            raise ValueError("The validation directory must contain only validation files for the training event")
+        if games.keys() & val_games.keys() or hashes & val_hashes or source_games & val_source_games:
+            raise ValueError("Training and validation must use distinct files and source games")
+        games.update(val_games)
+        hashes.update(val_hashes)
+        source_games.update(val_source_games)
+
     positive_mass = sum(games[gid]["targets"].sum(axis=0, dtype=np.float64) for gid in training_ids)
     frames = sum(len(games[gid]["stamps"]) for gid in training_ids)
     if np.any(positive_mass <= 0) or positive_mass[0] >= frames:
@@ -115,7 +127,8 @@ def train(args):
     args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
     torch.save(dict(event=event, model_args=model_args, model_state_dict=best_state if best_state is not None else model.state_dict(),
                     training_hashes=sorted(hashes), training_game_ids=sorted(source_games),
-                    positive_weights=weights, best_epoch=best_epoch, decoding_threshold=threshold),
+                    positive_weights=weights, best_epoch=best_epoch, decoding_threshold=threshold,
+                    training_files=training_ids, validation_files=validation_ids),
                args.checkpoint)
     print(f"Saved epoch {best_epoch} checkpoint trained on {len(training_ids)} feature files to {args.checkpoint}")
 
@@ -128,9 +141,9 @@ def test(args):
     if checkpoint["event"] != event:
         raise ValueError("The test labels must describe the checkpoint's event")
     if hashes.intersection(checkpoint["training_hashes"]):
-        raise ValueError("A test feature file duplicates a training feature file")
+        raise ValueError("A test feature file was already used for training or validation")
     if source_games.intersection(checkpoint.get("training_game_ids", [])):
-        raise ValueError("A source game appears in both the training and test splits")
+        raise ValueError("A test source game was already used for training or validation")
 
     model = TouchdownBoundaryTransformer(**checkpoint["model_args"])
     model.load_state_dict(checkpoint["model_state_dict"])
@@ -155,12 +168,16 @@ def main():
     testing = modes.add_parser("test", help="Evaluate a saved model at a fixed threshold.")
     for command in (training, testing):
         command.add_argument("--checkpoint", type=Path, default=ROOT / "results" / "example-detector.pt")
+        command.add_argument("--threads", type=int, default=2, help="Number of CPU compute threads.")
     training.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    training.add_argument("--validation-dir", type=Path, help="Directory with a separate validation manifest.")
     training.add_argument("--epochs", type=int, default=10)
     testing.add_argument("--data-dir", type=Path, default=ROOT / "test")
     testing.add_argument("--report", type=Path, default=ROOT / "results" / "example-test.json")
     args = parser.parse_args()
-    torch.set_num_threads(2)
+    if args.threads < 1:
+        parser.error("--threads must be positive")
+    torch.set_num_threads(args.threads)
     if args.mode == "train":
         if args.epochs < 1:
             parser.error("--epochs must be positive")

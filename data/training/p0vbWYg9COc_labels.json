@@ -1,0 +1,117 @@
+{
+  "game_id": "p0vbWYg9COc",
+  "event": "FIELD_GOAL",
+  "fps": 2,
+  "feature_file": "p0vbWYg9COc_resnet_features.npy",
+  "feature_sha256": "531507ff9ea69f1bf3d62e10d423a4a0ee9ac621810a359e4c2e3c1a0655f62d",
+  "intervals": [
+    {
+      "start_sec": 102.0,
+      "end_sec": 106.0
+    },
+    {
+      "start_sec": 137.0,
+      "end_sec": 141.0
+    },
+    {
+      "start_sec": 160.0,
+      "end_sec": 164.0
+    },
+    {
+      "start_sec": 185.0,
+      "end_sec": 189.0
+    },
+    {
+      "start_sec": 216.0,
+      "end_sec": 220.0
+    },
+    {
+      "start_sec": 317.0,
+      "end_sec": 321.0
+    },
+    {
+      "start_sec": 372.0,
+      "end_sec": 376.0
+    },
+    {
+      "start_sec": 664.0,
+      "end_sec": 668.0
+    },
+    {
+      "start_sec": 763.0,
+      "end_sec": 767.0
+    },
+    {
+      "start_sec": 779.0,
+      "end_sec": 783.0
+    },
+    {
+      "start_sec": 861.0,
+      "end_sec": 865.0
+    },
+    {
+      "start_sec": 876.0,
+      "end_sec": 880.0
+    },
+    {
+      "start_sec": 1083.0,
+      "end_sec": 1087.0
+    },
+    {
+      "start_sec": 1102.0,
+      "end_sec": 1106.0
+    },
+    {
+      "start_sec": 1276.0,
+      "end_sec": 1280.0
+    },
+    {
+      "start_sec": 1596.0,
+      "end_sec": 1600.0
+    },
+    {
+      "start_sec": 1661.0,
+      "end_sec": 1665.0
+    },
+    {
+      "start_sec": 1703.0,
+      "end_sec": 1707.0
+    },
+    {
+      "start_sec": 1778.0,
+      "end_sec": 1782.0
+    },
+    {
+      "start_sec": 2008.0,
+      "end_sec": 2012.0
+    },
+    {
+      "start_sec": 2128.0,
+      "end_sec": 2132.0
+    },
+    {
+      "start_sec": 2269.0,
+      "end_sec": 2273.0
+    },
+    {
+      "start_sec": 2469.0,
+      "end_sec": 2473.0
+    },
+    {
+      "start_sec": 2650.0,
+      "end_sec": 2654.0
+    },
+    {
+      "start_sec": 2740.0,
+      "end_sec": 2744.0
+    },
+    {
+      "start_sec": 2868.0,
+      "end_sec": 2872.0
+    },
+    {
+      "start_sec": 2963.0,
+      "end_sec": 2967.0
+    }
+  ]
+}

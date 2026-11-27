@@ -1,0 +1,125 @@
+{
+  "game_id": "uKYjVgWHhTQ",
+  "event": "FIELD_GOAL",
+  "fps": 2,
+  "feature_file": "uKYjVgWHhTQ_resnet_features.npy",
+  "feature_sha256": "5a5e26ad3ef46e42362ebb18c48c8a878aef87c50eafcc88a19bb53d448b8b82",
+  "intervals": [
+    {
+      "start_sec": 90.0,
+      "end_sec": 94.0
+    },
+    {
+      "start_sec": 112.0,
+      "end_sec": 116.0
+    },
+    {
+      "start_sec": 125.0,
+      "end_sec": 129.0
+    },
+    {
+      "start_sec": 142.0,
+      "end_sec": 146.0
+    },
+    {
+      "start_sec": 309.0,
+      "end_sec": 313.0
+    },
+    {
+      "start_sec": 330.0,
+      "end_sec": 334.0
+    },
+    {
+      "start_sec": 346.0,
+      "end_sec": 350.0
+    },
+    {
+      "start_sec": 625.0,
+      "end_sec": 629.0
+    },
+    {
+      "start_sec": 740.0,
+      "end_sec": 744.0
+    },
+    {
+      "start_sec": 949.0,
+      "end_sec": 953.0
+    },
+    {
+      "start_sec": 1105.0,
+      "end_sec": 1109.0
+    },
+    {
+      "start_sec": 1204.0,
+      "end_sec": 1208.0
+    },
+    {
+      "start_sec": 1351.0,
+      "end_sec": 1355.0
+    },
+    {
+      "start_sec": 1888.0,
+      "end_sec": 1892.0
+    },
+    {
+      "start_sec": 2394.0,
+      "end_sec": 2398.0
+    },
+    {
+      "start_sec": 2608.0,
+      "end_sec": 2612.0
+    },
+    {
+      "start_sec": 2825.0,
+      "end_sec": 2829.0
+    },
+    {
+      "start_sec": 3004.0,
+      "end_sec": 3008.0
+    },
+    {
+      "start_sec": 3020.0,
+      "end_sec": 3024.0
+    },
+    {
+      "start_sec": 3104.0,
+      "end_sec": 3108.0
+    },
+    {
+      "start_sec": 3277.0,
+      "end_sec": 3281.0
+    },
+    {
+      "start_sec": 3344.0,
+      "end_sec": 3348.0
+    },
+    {
+      "start_sec": 3364.0,
+      "end_sec": 3368.0
+    },
+    {
+      "start_sec": 3371.0,
+      "end_sec": 3375.0
+    },
+    {
+      "start_sec": 3438.0,
+      "end_sec": 3442.0
+    },
+    {
+      "start_sec": 3579.0,
+      "end_sec": 3583.0
+    },
+    {
+      "start_sec": 3901.0,
+      "end_sec": 3905.0
+    },
+    {
+      "start_sec": 3947.0,
+      "end_sec": 3951.0
+    },
+    {
+      "start_sec": 4033.0,
+      "end_sec": 4037.0
+    }
+  ]
+}

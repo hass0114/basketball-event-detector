@@ -1,0 +1,169 @@
+{
+  "game_id": "TlTmJekWQA8",
+  "event": "FIELD_GOAL",
+  "fps": 2,
+  "feature_file": "TlTmJekWQA8_resnet_features.npy",
+  "feature_sha256": "e01feabab161d960fb37b789283e72fff7874834fb0885fd760df4da5b140c84",
+  "intervals": [
+    {
+      "start_sec": 147.0,
+      "end_sec": 151.0
+    },
+    {
+      "start_sec": 373.0,
+      "end_sec": 377.0
+    },
+    {
+      "start_sec": 826.0,
+      "end_sec": 830.0
+    },
+    {
+      "start_sec": 955.0,
+      "end_sec": 959.0
+    },
+    {
+      "start_sec": 1036.0,
+      "end_sec": 1040.0
+    },
+    {
+      "start_sec": 1098.0,
+      "end_sec": 1102.0
+    },
+    {
+      "start_sec": 1168.0,
+      "end_sec": 1172.0
+    },
+    {
+      "start_sec": 1183.0,
+      "end_sec": 1187.0
+    },
+    {
+      "start_sec": 1341.0,
+      "end_sec": 1345.0
+    },
+    {
+      "start_sec": 1394.0,
+      "end_sec": 1398.0
+    },
+    {
+      "start_sec": 1588.0,
+      "end_sec": 1592.0
+    },
+    {
+      "start_sec": 1612.0,
+      "end_sec": 1616.0
+    },
+    {
+      "start_sec": 1821.0,
+      "end_sec": 1825.0
+    },
+    {
+      "start_sec": 1935.0,
+      "end_sec": 1939.0
+    },
+    {
+      "start_sec": 1961.0,
+      "end_sec": 1965.0
+    },
+    {
+      "start_sec": 1996.0,
+      "end_sec": 2000.0
+    },
+    {
+      "start_sec": 2041.0,
+      "end_sec": 2045.0
+    },
+    {
+      "start_sec": 2140.0,
+      "end_sec": 2144.0
+    },
+    {
+      "start_sec": 2163.0,
+      "end_sec": 2167.0
+    },
+    {
+      "start_sec": 2180.0,
+      "end_sec": 2184.0
+    },
+    {
+      "start_sec": 2209.0,
+      "end_sec": 2213.0
+    },
+    {
+      "start_sec": 2273.0,
+      "end_sec": 2277.0
+    },
+    {
+      "start_sec": 2455.0,
+      "end_sec": 2459.0
+    },
+    {
+      "start_sec": 2636.0,
+      "end_sec": 2640.0
+    },
+    {
+      "start_sec": 2684.0,
+      "end_sec": 2688.0
+    },
+    {
+      "start_sec": 2734.0,
+      "end_sec": 2738.0
+    },
+    {
+      "start_sec": 2759.0,
+      "end_sec": 2763.0
+    },
+    {
+      "start_sec": 2774.0,
+      "end_sec": 2778.0
+    },
+    {
+      "start_sec": 2851.0,
+      "end_sec": 2855.0
+    },
+    {
+      "start_sec": 2949.0,
+      "end_sec": 2953.0
+    },
+    {
+      "start_sec": 3013.0,
+      "end_sec": 3017.0
+    },
+    {
+      "start_sec": 3091.0,
+      "end_sec": 3095.0
+    },
+    {
+      "start_sec": 3213.0,
+      "end_sec": 3217.0
+    },
+    {
+      "start_sec": 3280.0,
+      "end_sec": 3284.0
+    },
+    {
+      "start_sec": 3369.0,
+      "end_sec": 3373.0
+    },
+    {
+      "start_sec": 3413.0,
+      "end_sec": 3417.0
+    },
+    {
+      "start_sec": 3499.0,
+      "end_sec": 3503.0
+    },
+    {
+      "start_sec": 3566.0,
+      "end_sec": 3570.0
+    },
+    {
+      "start_sec": 3587.0,
+      "end_sec": 3591.0
+    },
+    {
+      "start_sec": 3618.0,
+      "end_sec": 3622.0
+    }
+  ]
+}

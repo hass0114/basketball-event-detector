@@ -15,42 +15,41 @@ python scripts/run_local_detector.py train \
 
 All five clips come from the same training game. To measure performance on real footage, use separately labeled features from different games that match the event and feature format.
 
-## Train and test with real basketball features
+## Train and test with the included full games
 
-The repo includes archived BB4 field-goal intervals for [ten training and validation games](data/real-labels.json) and [five held-out test games](test/real-labels.json). The same archived BB4 dataset supplies all 15 games. Eight games train the model and two select the checkpoint and detection threshold. These manifests name the original feature arrays and include their SHA-256 checksums. The timestamp boundaries are estimates from the archived annotations. Use the matching cached arrays from the original feature extraction run.
+The repository includes **18 full-game BB4 field-goal feature-label pairs** from the same archived dataset. The original game-level splits are preserved.
 
-### Set up the split directories
+| Split | Games | Files |
+| --- | ---: | --- |
+| Training | 10 | [`data/training/`](data/training) |
+| Validation | 3 | [`data/validation/`](data/validation) |
+| Test | 5 | [`data/test/`](data/test) |
 
-Put the ten cached training and validation arrays and the five cached test arrays into separate directories. Keep the original filenames listed in each manifest. Copy the manifests into those directories as `labels.json`.
-
-```sh
-cp data/real-labels.json /path/to/basketball-train/labels.json
-cp test/real-labels.json /path/to/basketball-test/labels.json
-```
-
-The trainer verifies that the arrays match the checksums in the manifest. The arrays must contain at least 50 frames with 512 float32 values per frame sampled at 2 FPS. Intervals are in seconds from the beginning of each source array.
+Each `<game-id>_resnet_features.npy` has a matching `<game-id>_labels.json`. The runner reads each folder's `labels.json` index and pairs samples by the exact feature filename. The arrays contain 512 float32 features per frame at 2 FPS. Label intervals are estimated boundaries in seconds from the start of the full game. The runner verifies feature checksums and rejects files or source games shared across the splits.
 
 ### Train from scratch
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/run_local_detector.py train \
-  --data-dir /path/to/basketball-train \
-  --checkpoint results/field-goal.pt
+  --data-dir data/training \
+  --validation-dir data/validation \
+  --checkpoint results/field-goal.pt \
+  --epochs 1
 ```
 
-The command initializes the temporal Transformer with random weights and trains on CPU. After each epoch, it scores the two validation games at several thresholds. It writes the checkpoint and threshold with the best validation event F1 to `results/field-goal.pt`. Set `--epochs` to change the number of passes over the training data.
+This starts the temporal Transformer from random weights. After each epoch, it scores the three validation games at several thresholds and saves the checkpoint and threshold with the best validation event F1. The one-epoch example exercises the workflow. Use `--epochs` for longer training and `--threads` to set the CPU thread count.
 
 ### Test the trained model
 
 ```sh
 python scripts/run_local_detector.py test \
-  --data-dir /path/to/basketball-test \
+  --data-dir data/test \
   --checkpoint results/field-goal.pt \
   --report results/field-goal-test.json
 ```
 
-Testing uses the saved validation threshold and reports event precision, recall, and F1 at temporal IoU 0.50. The report includes predicted intervals. The archived manifests include game IDs so the runner can check that training, validation, and testing use distinct games.
+Testing uses the saved validation threshold and reports event precision, recall, and F1 at temporal IoU 0.50. The JSON report includes predicted intervals for the five held-out games. Both commands run locally with the included files.
 
 ## Run the bundled synthetic example
 
@@ -157,9 +156,10 @@ The comparison scripts use the archived experiment names and scratch paths defin
 
 ### `data/` and `test/`
 
+- [`data/training/`](data/training), [`data/validation/`](data/validation), and [`data/test/`](data/test) contain the full-game features and labels for the 10/3/5 split.
 - [`data/miami-syracuse/`](data/miami-syracuse) contains five real basketball feature arrays with matching mid-range jumper labels.
-- [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [synthetic training labels](data/labels.json). [Real basketball training labels](data/real-labels.json) use the original cached feature arrays.
-- [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [synthetic held-out labels](test/labels.json). [Real basketball test labels](test/real-labels.json) use the original held-out feature arrays.
+- [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [synthetic training labels](data/labels.json). [Earlier full-game training and validation manifest](data/real-labels.json) use the original cached feature arrays.
+- [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [synthetic held-out labels](test/labels.json). [Earlier full-game test manifest](test/real-labels.json) use the original held-out feature arrays.
 
 ### `tests/`
 

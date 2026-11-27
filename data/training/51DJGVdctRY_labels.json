@@ -1,0 +1,97 @@
+{
+  "game_id": "51DJGVdctRY",
+  "event": "FIELD_GOAL",
+  "fps": 2,
+  "feature_file": "51DJGVdctRY_resnet_features.npy",
+  "feature_sha256": "98b158cd7a3add6e2bc053014abd50e758bccefea992038edd2bf9182041d3a0",
+  "intervals": [
+    {
+      "start_sec": 151.0,
+      "end_sec": 155.0
+    },
+    {
+      "start_sec": 160.0,
+      "end_sec": 164.0
+    },
+    {
+      "start_sec": 283.0,
+      "end_sec": 287.0
+    },
+    {
+      "start_sec": 315.0,
+      "end_sec": 319.0
+    },
+    {
+      "start_sec": 421.0,
+      "end_sec": 425.0
+    },
+    {
+      "start_sec": 811.0,
+      "end_sec": 815.0
+    },
+    {
+      "start_sec": 1123.0,
+      "end_sec": 1127.0
+    },
+    {
+      "start_sec": 1319.0,
+      "end_sec": 1323.0
+    },
+    {
+      "start_sec": 1420.0,
+      "end_sec": 1424.0
+    },
+    {
+      "start_sec": 1436.0,
+      "end_sec": 1440.0
+    },
+    {
+      "start_sec": 1672.0,
+      "end_sec": 1676.0
+    },
+    {
+      "start_sec": 1734.0,
+      "end_sec": 1738.0
+    },
+    {
+      "start_sec": 1764.0,
+      "end_sec": 1768.0
+    },
+    {
+      "start_sec": 1873.0,
+      "end_sec": 1877.0
+    },
+    {
+      "start_sec": 2086.0,
+      "end_sec": 2090.0
+    },
+    {
+      "start_sec": 2120.0,
+      "end_sec": 2124.0
+    },
+    {
+      "start_sec": 2385.0,
+      "end_sec": 2389.0
+    },
+    {
+      "start_sec": 2717.0,
+      "end_sec": 2721.0
+    },
+    {
+      "start_sec": 2856.0,
+      "end_sec": 2860.0
+    },
+    {
+      "start_sec": 3163.0,
+      "end_sec": 3167.0
+    },
+    {
+      "start_sec": 3631.0,
+      "end_sec": 3635.0
+    },
+    {
+      "start_sec": 3689.0,
+      "end_sec": 3693.0
+    }
+  ]
+}
