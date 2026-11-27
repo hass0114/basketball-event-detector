@@ -1,5 +1,5 @@
 import numpy as np
-from src.td17_model import frame_targets, decode_intervals, event_metrics
+from src.bb_model import frame_targets, decode_intervals, event_metrics
 
 
 def test_training_interval_is_not_expanded_to_a_window():

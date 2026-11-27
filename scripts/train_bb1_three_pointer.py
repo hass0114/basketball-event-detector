@@ -22,7 +22,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gpu_lock import gpu_inference_lock
-from src.td17_model import TouchdownBoundaryTransformer, frame_targets
+from src.bb_model import TouchdownBoundaryTransformer, frame_targets
 from basketball_windows import Windows, atomic, evaluate, loss_function
 
 NAME = "bb1-three-pointer"

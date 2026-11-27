@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from basketball_windows import Windows, evaluate
-from src.td17_model import TouchdownBoundaryTransformer, frame_targets
+from src.bb_model import TouchdownBoundaryTransformer, frame_targets
 
 
 class Echo(torch.nn.Module):

@@ -16,7 +16,7 @@ from torch.utils.data import DataLoader
 ROOT = Path('/tmp/bb3-three-pointer')
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gpu_lock import gpu_inference_lock
-from src.td17_model import TouchdownBoundaryTransformer, frame_targets, decode_intervals, event_metrics
+from src.bb_model import TouchdownBoundaryTransformer, frame_targets, decode_intervals, event_metrics
 from basketball_windows import Windows
 
 

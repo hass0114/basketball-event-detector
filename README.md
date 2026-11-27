@@ -90,12 +90,12 @@ The comparison scripts use the archived experiment names and scratch paths defin
 
 ### `src/`
 
-- [`td17_model.py`](src/td17_model.py) defines the temporal Transformer and implements frame targets, interval decoding, and event-level metrics. It keeps its original TD17 filename because the basketball experiments reuse that model code.
+- [`bb_model.py`](src/bb_model.py) defines the temporal Transformer and implements frame targets, interval decoding, and event-level metrics.
 
 ### `tests/`
 
 - [`test_basketball_training_windows.py`](tests/test_basketball_training_windows.py) checks window coverage, validation IoU, and backpropagation on CPU.
-- [`test_td17_boundaries.py`](tests/test_td17_boundaries.py) checks boundary targets, masking, interval decoding, and the treatment of duplicate detections.
+- [`test_bb_boundaries.py`](tests/test_bb_boundaries.py) checks boundary targets, masking, interval decoding, and the treatment of duplicate detections.
 
 - [`test_field_goal_preparation.py`](tests/test_field_goal_preparation.py) checks label selection, deduplication, interval merging, and split preservation with synthetic labels.
 

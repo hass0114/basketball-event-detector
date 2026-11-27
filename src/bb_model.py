@@ -1,4 +1,4 @@
-"""Framewise touchdown localization with independently supervised boundary heads."""
+"""Framewise basketball event localization with independently supervised boundary heads."""
 import math
 import numpy as np
 import torch

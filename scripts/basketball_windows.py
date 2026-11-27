@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from torch.utils.data import Dataset
 
-from src.td17_model import decode_intervals, event_metrics
+from src.bb_model import decode_intervals, event_metrics
 
 def atomic(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
