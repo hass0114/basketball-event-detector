@@ -1,0 +1,39 @@
+{
+  "event": "SYNTHETIC_EVENT",
+  "fps": 2,
+  "samples": {
+    "train-01.npy": [
+      {
+        "start_sec": 4.0,
+        "end_sec": 8.0
+      },
+      {
+        "start_sec": 19.0,
+        "end_sec": 23.0
+      }
+    ],
+    "train-02.npy": [
+      {
+        "start_sec": 7.0,
+        "end_sec": 11.0
+      }
+    ],
+    "train-03.npy": [
+      {
+        "start_sec": 12.0,
+        "end_sec": 16.0
+      },
+      {
+        "start_sec": 27.0,
+        "end_sec": 31.0
+      }
+    ],
+    "train-04.npy": [],
+    "train-05.npy": [
+      {
+        "start_sec": 17.0,
+        "end_sec": 21.0
+      }
+    ]
+  }
+}

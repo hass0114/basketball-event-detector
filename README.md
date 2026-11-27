@@ -2,6 +2,20 @@
 
 The BB1–BB4 experiments use a temporal Transformer to detect basketball events from cached ResNet-152/PCA features sampled at 2 FPS. The training recipe predicts event occupancy, start, and end scores. The evaluation scripts match predicted intervals to labels and report event-level precision, recall, and F1 at fixed temporal IoU thresholds.
 
+## Train and evaluate on the included samples
+
+The repo includes five synthetic feature arrays in [`data/`](data) for training and five separate arrays in [`test/`](test) for evaluation. Each array contains 512 float32 values per frame at 2 FPS. The synthetic features contain a planted event signal so you can verify the training and evaluation pipeline on a CPU. Scores on these samples measure recovery of that signal and do not measure accuracy on basketball footage.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/run_local_detector.py train
+python scripts/run_local_detector.py test
+```
+
+Training starts from random weights and saves `results/example-detector.pt`. Evaluation uses that checkpoint and a fixed threshold on the five held-out test arrays. It prints precision, recall, and F1 and saves predicted intervals and metrics to `results/example-test.json`.
+
+To use your own features, pass `--data-dir` to each command. Give each split its own directory with a [`labels.json`](data/labels.json) file mapping feature filenames to event intervals in seconds. Each array needs at least 50 frames, and both splits must use the same event name. Use `--checkpoint` on both commands to choose a checkpoint path and `--report` on the test command to choose a report path.
+
 ## CPU tests
 
 ```sh
@@ -25,7 +39,7 @@ python scripts/evaluate_basketball_test.py \
   --name experiment-name
 ```
 
-Datasets, manifests, cached features, checkpoints, and generated results are kept separately.
+The original experiment datasets, manifests, cached features, checkpoints, and generated results are stored separately.
 
 ## BB4 detector recipes
 
@@ -70,6 +84,7 @@ Use `prepare_bb4_steal.py` to reproduce the archived steal manifest, or supply t
 | File | What it does |
 | --- | --- |
 | [`train_bb1_three_pointer.py`](scripts/train_bb1_three_pointer.py) | Trains a basketball event detector from a manifest. The script was named for BB1 and is shared by later experiments. |
+| [`run_local_detector.py`](scripts/run_local_detector.py) | Trains from random weights on local features and evaluates the saved detector at a fixed threshold. |
 | [`train_bb4_detector.py`](scripts/train_bb4_detector.py) | Launches a recorded BB4 recipe with an event manifest and checkpoint locations supplied at runtime. |
 | [`basketball_windows.py`](scripts/basketball_windows.py) | Builds temporal windows, computes the training loss, and combines overlapping predictions for validation. |
 | [`evaluate_basketball_test.py`](scripts/evaluate_basketball_test.py) | Scores a saved detector on its held-out games at the threshold selected during validation. |
@@ -91,6 +106,11 @@ The comparison scripts use the archived experiment names and scratch paths defin
 ### `src/`
 
 - [`bb_model.py`](src/bb_model.py) defines the temporal Transformer and implements frame targets, interval decoding, and event-level metrics.
+
+### `data/` and `test/`
+
+- [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [training labels](data/labels.json).
+- [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [held-out labels](test/labels.json).
 
 ### `tests/`
 

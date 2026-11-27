@@ -65,7 +65,8 @@ def loss_function(logits, targets, mask, positive_weights):
 
 
 @torch.no_grad()
-def evaluate(model, loader, games, ids, device, positive_weights, iou_threshold=.5):
+def evaluate(model, loader, games, ids, device, positive_weights, iou_threshold=.5, *,
+             thresholds=(.2, .35, .5, .65, .8)):
     assert 0 < iou_threshold <= 1
     model.eval()
     sums = {gid: np.zeros((len(games[gid]["stamps"]), 3), dtype=np.float64) for gid in ids}
@@ -88,7 +89,7 @@ def evaluate(model, loader, games, ids, device, positive_weights, iou_threshold=
     truth = {gid: games[gid]["intervals"] for gid in ids}
     threshold_metrics = []
     decoded = {}
-    for threshold in [.2, .35, .5, .65, .8]:
+    for threshold in thresholds:
         pred = {gid: decode_intervals(games[gid]["stamps"], probabilities[gid], coverage[gid], threshold) for gid in ids}
         threshold_metrics.append(dict(threshold=threshold, **event_metrics(pred, truth, iou_threshold),
                                       metrics_iou_03=event_metrics(pred, truth, .3),
