@@ -234,7 +234,8 @@ def main(args):
             checkpoint_upload="Upload best-so-far checkpoint after every completed epoch, including non-improving epochs")
         warm_path = None
         if args.initialization == "td16":
-            warm_path = fetch(args.reference_bucket, "models/td16-d256-25s-l4.pt", root / "td16-warm-start.pt")
+            warm_start_bucket = args.warm_start_bucket or args.reference_bucket
+            warm_path = fetch(warm_start_bucket, "models/td16-d256-25s-l4.pt", root / "td16-warm-start.pt")
             assert digest(warm_path) == original["warm_start_sha256"]
         else:
             config.update(initialization="Random model weights; no pretrained backbone or prior basketball weights loaded",
@@ -404,6 +405,7 @@ if __name__ == "__main__":
     parser.add_argument("--name", default=NAME)
     parser.add_argument("--reference-bucket", required=True)
     parser.add_argument("--reference-key", default="models/td17-d256-25s-l4.pt")
+    parser.add_argument("--warm-start-bucket", help="Bucket holding the TD16 checkpoint. Defaults to the reference bucket.")
     parser.add_argument("--num-layers", type=int)
     parser.add_argument("--d-model", type=int)
     parser.add_argument("--window-seconds", type=float)

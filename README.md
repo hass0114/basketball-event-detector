@@ -11,7 +11,7 @@ python -m pytest -q tests
 
 ## Training and held-out evaluation
 
-Training and evaluation require CUDA, AWS credentials with access to the experiment artifacts, and the original manifest, features, and reference checkpoints. Set `BASKETBALL_S3_BUCKET` to the bucket that holds the experiment artifacts. The scripts also write training and evaluation outputs to that bucket. Provide the reference checkpoint bucket separately.
+Training and evaluation require CUDA, AWS credentials with access to the experiment artifacts, and the original manifest, features, and reference checkpoints. Set `BASKETBALL_S3_BUCKET` to the bucket that holds the experiment artifacts. The scripts also write training and evaluation outputs to that bucket. Provide the reference checkpoint bucket separately. If the TD16 warm-start checkpoint lives in a different bucket, pass it with `--warm-start-bucket`.
 
 ```sh
 python scripts/train_bb1_three_pointer.py \
@@ -27,6 +27,42 @@ python scripts/evaluate_basketball_test.py \
 
 Datasets, manifests, cached features, checkpoints, and generated results are kept separately.
 
+## BB4 detector recipes
+
+The run manifests record the same trainer for all of the detectors below. The [BB4 recipe file](recipes/bb4.json) records the launch-time training options and reference checkpoint key for each run. The shared trainer reads inherited settings, such as batch size and stride, from that checkpoint. Use a fresh work directory and output run name when reproducing a recipe.
+
+| Detector | Recipe | Manifest event |
+| --- | --- | --- |
+| Made three-pointer | `bb4-three-pointer` | `THREE_POINTER_MADE` |
+| Steal | `bb4-steal` | `STEAL` |
+| Mid-range jumper | `bb4-midrange` | `MID_RANGE_JUMPER` |
+| Fast break | `bb4-fastbreak` | `FAST_BREAK` |
+| Block | `bb4-block` | `BLOCK` |
+| Dunk and alley-oop | `bb4-dunk` | `DUNK` with `--include-event ALLEY_OOP` |
+| And-1 | `bb4-and1` | `AND_ONE` |
+| Field goal | `bb4-field-goal` | `FIELD_GOAL` |
+
+The recipe file also includes the six And-1 variants for depth, window length, regularization, and validation IoU.
+
+For example, to prepare and train a block detector, place the frozen BB3 `source_manifest.json` and `label_snapshot.tar.gz` in an external working directory. Set `BASKETBALL_S3_BUCKET` as above, then run the preparation and training commands below. If you already have an event-specific manifest, pass it directly to the launcher.
+
+```sh
+python scripts/prepare_basketball_event.py --workdir /path/to/block-inputs --event BLOCK
+
+python scripts/train_bb4_detector.py bb4-block \
+  --manifest /path/to/block-inputs/input_manifest.json \
+  --workdir /path/to/block-training \
+  --name bb4-block-rerun \
+  --reference-bucket basketball-checkpoint-bucket \
+  --warm-start-bucket td16-checkpoint-bucket
+
+python scripts/evaluate_basketball_test.py \
+  --workdir /path/to/block-evaluation \
+  --name bb4-block-rerun
+```
+
+Use `prepare_bb4_steal.py` to reproduce the archived steal manifest, or supply the archived manifest directly. The three-pointer recipe takes an existing three-pointer manifest. The warm-start bucket is required for the steal, mid-range, fast-break, block, and dunk recipes.
+
 ## Repository layout
 
 ### `scripts/`
@@ -34,6 +70,7 @@ Datasets, manifests, cached features, checkpoints, and generated results are kep
 | File | What it does |
 | --- | --- |
 | [`train_bb1_three_pointer.py`](scripts/train_bb1_three_pointer.py) | Trains a basketball event detector from a manifest. The script was named for BB1 and is shared by later experiments. |
+| [`train_bb4_detector.py`](scripts/train_bb4_detector.py) | Launches a recorded BB4 recipe with an event manifest and checkpoint locations supplied at runtime. |
 | [`basketball_windows.py`](scripts/basketball_windows.py) | Builds temporal windows, computes the training loss, and combines overlapping predictions for validation. |
 | [`evaluate_basketball_test.py`](scripts/evaluate_basketball_test.py) | Scores a saved detector on its held-out games at the threshold selected during validation. |
 | [`evaluate_bb1_on_bb2_validation.py`](scripts/evaluate_bb1_on_bb2_validation.py) | Compares BB1 and BB2 on the same 34 BB2 validation games. |
@@ -47,6 +84,10 @@ Datasets, manifests, cached features, checkpoints, and generated results are kep
 
 The comparison scripts use the archived experiment names and scratch paths defined in each file.
 
+### `recipes/`
+
+- [`bb4.json`](recipes/bb4.json) records the event, reference checkpoint key, and command-line training options for each BB4 recipe.
+
 ### `src/`
 
 - [`td17_model.py`](src/td17_model.py) defines the temporal Transformer and implements frame targets, interval decoding, and event-level metrics. It keeps its original TD17 filename because the basketball experiments reuse that model code.
@@ -55,6 +96,8 @@ The comparison scripts use the archived experiment names and scratch paths defin
 
 - [`test_basketball_training_windows.py`](tests/test_basketball_training_windows.py) checks window coverage, validation IoU, and backpropagation on CPU.
 - [`test_td17_boundaries.py`](tests/test_td17_boundaries.py) checks boundary targets, masking, interval decoding, and the treatment of duplicate detections.
+
+- [`test_field_goal_preparation.py`](tests/test_field_goal_preparation.py) checks label selection, deduplication, interval merging, and split preservation with synthetic labels.
 
 ### Root files
 
