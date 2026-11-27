@@ -38,7 +38,7 @@ python scripts/run_local_detector.py train \
   --epochs 1
 ```
 
-This starts the temporal Transformer from random weights. After each epoch, it scores the three validation games at several thresholds and saves the checkpoint and threshold with the best validation event F1. The one-epoch example exercises the workflow. Use `--epochs` for longer training and `--threads` to set the CPU thread count.
+The bundled training and validation directories are the defaults. Training starts the temporal Transformer from random weights. After each epoch, it scores the three validation games at several thresholds and saves the checkpoint and threshold with the best validation event F1. The one-epoch example exercises the workflow. Use `--epochs` for longer training and `--threads` to set the CPU thread count.
 
 ### Test the trained model
 
@@ -49,19 +49,7 @@ python scripts/run_local_detector.py test \
   --report results/field-goal-test.json
 ```
 
-Testing uses the saved validation threshold and reports event precision, recall, and F1 at temporal IoU 0.50. The JSON report includes predicted intervals for the five held-out games. Both commands run locally with the included files.
-
-## Run the bundled synthetic example
-
-The `train-*.npy` and `test-*.npy` arrays bundled in this repo belong with the default `labels.json` in each directory. They are synthetic and are suitable for checking the code path.
-
-```sh
-python -m pip install -r requirements.txt
-python scripts/run_local_detector.py train
-python scripts/run_local_detector.py test
-```
-
-The demo writes `results/example-detector.pt` and `results/example-test.json`.
+Testing uses the saved validation threshold and reports event precision, recall, and F1 at temporal IoU 0.50. The JSON report includes predicted intervals for the five held-out games. Both commands run locally with the included files. The bundled test directory is the default for testing.
 
 ## CPU tests
 
@@ -158,8 +146,6 @@ The comparison scripts use the archived experiment names and scratch paths defin
 
 - [`data/training/`](data/training), [`data/validation/`](data/validation), and [`data/test/`](data/test) contain the full-game features and labels for the 10/3/5 split.
 - [`data/miami-syracuse/`](data/miami-syracuse) contains five real basketball feature arrays with matching mid-range jumper labels.
-- [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [synthetic training labels](data/labels.json). [Earlier full-game training and validation manifest](data/real-labels.json) use the original cached feature arrays.
-- [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [synthetic held-out labels](test/labels.json). [Earlier full-game test manifest](test/real-labels.json) use the original held-out feature arrays.
 
 ### `tests/`
 

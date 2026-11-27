@@ -166,14 +166,15 @@ def main():
     modes = parser.add_subparsers(dest="mode", required=True)
     training = modes.add_parser("train", help="Fit a randomly initialized model on local features.")
     testing = modes.add_parser("test", help="Evaluate a saved model at a fixed threshold.")
+    training_dir = ROOT / "data" / "training"
     for command in (training, testing):
-        command.add_argument("--checkpoint", type=Path, default=ROOT / "results" / "example-detector.pt")
+        command.add_argument("--checkpoint", type=Path, default=ROOT / "results" / "field-goal.pt")
         command.add_argument("--threads", type=int, default=2, help="Number of CPU compute threads.")
-    training.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    training.add_argument("--data-dir", type=Path, default=training_dir)
     training.add_argument("--validation-dir", type=Path, help="Directory with a separate validation manifest.")
     training.add_argument("--epochs", type=int, default=10)
-    testing.add_argument("--data-dir", type=Path, default=ROOT / "test")
-    testing.add_argument("--report", type=Path, default=ROOT / "results" / "example-test.json")
+    testing.add_argument("--data-dir", type=Path, default=ROOT / "data" / "test")
+    testing.add_argument("--report", type=Path, default=ROOT / "results" / "field-goal-test.json")
     args = parser.parse_args()
     if args.threads < 1:
         parser.error("--threads must be positive")
@@ -181,6 +182,8 @@ def main():
     if args.mode == "train":
         if args.epochs < 1:
             parser.error("--epochs must be positive")
+        if args.validation_dir is None and args.data_dir.resolve() == training_dir:
+            args.validation_dir = ROOT / "data" / "validation"
         train(args)
     else:
         test(args)
