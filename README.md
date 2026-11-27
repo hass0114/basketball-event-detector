@@ -58,6 +58,37 @@ python -m pip install -r requirements.txt
 python -m pytest -q tests
 ```
 
+## Extract features from a video
+
+[`scripts/extract_s3_nba_features.py`](scripts/extract_s3_nba_features.py) samples video at 2 FPS, center-crops each frame, and uses ResNet-152 and PCA to produce a float32 array with shape `(frames, 512)`. The included full-game examples already have these arrays.
+
+- Use a Linux machine with an NVIDIA GPU, FFmpeg, and `ffprobe`. Install the Python dependencies below and check that TensorFlow sees your GPU. See the [TensorFlow GPU setup guide](https://www.tensorflow.org/install/pip).
+- Put the original `pca_512_TF2.pkl` and `average_512_TF2.pkl` in one directory. Supply that directory with `--pca-dir` to use the same feature representation as the training data.
+- Configure AWS credentials with permission to list the input prefix, read the video, and write the features and status to the same S3 prefix. The upload and download commands also require the AWS CLI.
+
+```sh
+python -m pip install boto3 numpy scikit-learn 'tensorflow[and-cuda]'
+python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
+```
+
+For a single video, use an S3 prefix containing only that MP4. Replace the example bucket and local paths with your own.
+
+```sh
+FEATURE_BUCKET=your-basketball-bucket
+FEATURE_PREFIX=feature-examples/game-001
+aws s3 cp /path/to/game-001.mp4 "s3://${FEATURE_BUCKET}/${FEATURE_PREFIX}/game-001.mp4"
+
+python scripts/extract_s3_nba_features.py \
+  --bucket "$FEATURE_BUCKET" \
+  --prefix "$FEATURE_PREFIX" \
+  --work-dir /tmp/basketball-game-001 \
+  --pca-dir /path/to/pca
+
+aws s3 cp "s3://${FEATURE_BUCKET}/${FEATURE_PREFIX}/game-001_resnet_features.npy" ./game-001_resnet_features.npy
+```
+
+Check `/tmp/basketball-game-001/status.json` for the run state and frame count. The extractor writes `<video-id>_resnet_features.npy` beside the source MP4 in S3. To train or test on the array, add its matching event intervals to that split's `labels.json` under the exact `.npy` filename.
+
 ## Training and held-out evaluation
 
 Training and evaluation require CUDA, AWS credentials with access to the experiment artifacts, and the original manifest, features, and reference checkpoints. Set `BASKETBALL_S3_BUCKET` to the bucket that holds the experiment artifacts. The scripts also write training and evaluation outputs to that bucket. Provide the reference checkpoint bucket separately. If the TD16 warm-start checkpoint lives in a different bucket, pass it with `--warm-start-bucket`.
