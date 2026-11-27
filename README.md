@@ -2,6 +2,19 @@
 
 The BB1–BB4 experiments use a temporal Transformer to detect basketball events from cached ResNet-152/PCA features sampled at 2 FPS. The training recipe predicts event occupancy, start, and end scores. The evaluation scripts match predicted intervals to labels and report event-level precision, recall, and F1 at fixed temporal IoU thresholds.
 
+## Run with the included real basketball clips
+
+The [Miami vs. Syracuse example](data/miami-syracuse) includes five real ResNet-152/PCA feature arrays and a single [label manifest](data/miami-syracuse/labels.json). Look up an array by its exact filename under `samples`. The timestamps are estimated mid-range jumper intervals relative to the start of that array. The manifest also records the corresponding original game timestamps and each array's checksum. The source footage is the [ACC Digital Network full-game replay](https://www.youtube.com/watch?v=CxZ_Z98nJ-g).
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/run_local_detector.py train \
+  --data-dir data/miami-syracuse \
+  --checkpoint results/miami-syracuse-midrange.pt
+```
+
+All five clips come from the same training game. To measure performance on real footage, use separately labeled features from different games that match the event and feature format.
+
 ## Train and test with real basketball features
 
 The repo includes archived BB4 field-goal intervals for [ten training and validation games](data/real-labels.json) and [five held-out test games](test/real-labels.json). The same archived BB4 dataset supplies all 15 games. Eight games train the model and two select the checkpoint and detection threshold. These manifests name the original feature arrays and include their SHA-256 checksums. The timestamp boundaries are estimates from the archived annotations. Use the matching cached arrays from the original feature extraction run.
@@ -144,6 +157,7 @@ The comparison scripts use the archived experiment names and scratch paths defin
 
 ### `data/` and `test/`
 
+- [`data/miami-syracuse/`](data/miami-syracuse) contains five real basketball feature arrays with matching mid-range jumper labels.
 - [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [synthetic training labels](data/labels.json). [Real basketball training labels](data/real-labels.json) use the original cached feature arrays.
 - [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [synthetic held-out labels](test/labels.json). [Real basketball test labels](test/real-labels.json) use the original held-out feature arrays.
 

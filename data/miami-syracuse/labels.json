@@ -1,0 +1,146 @@
+{
+  "event": "MID_RANGE_JUMPER",
+  "fps": 2,
+  "samples": {
+    "miami-syracuse-01.npy": [
+      {
+        "start_sec": 5.0,
+        "end_sec": 9.0
+      },
+      {
+        "start_sec": 19.0,
+        "end_sec": 23.0
+      }
+    ],
+    "miami-syracuse-02.npy": [
+      {
+        "start_sec": 5.0,
+        "end_sec": 9.0
+      },
+      {
+        "start_sec": 19.0,
+        "end_sec": 23.0
+      }
+    ],
+    "miami-syracuse-03.npy": [
+      {
+        "start_sec": 5.0,
+        "end_sec": 9.0
+      },
+      {
+        "start_sec": 19.0,
+        "end_sec": 23.0
+      }
+    ],
+    "miami-syracuse-04.npy": [
+      {
+        "start_sec": 5.0,
+        "end_sec": 9.0
+      },
+      {
+        "start_sec": 19.0,
+        "end_sec": 23.0
+      }
+    ],
+    "miami-syracuse-05.npy": [
+      {
+        "start_sec": 5.0,
+        "end_sec": 9.0
+      },
+      {
+        "start_sec": 19.0,
+        "end_sec": 23.0
+      },
+      {
+        "start_sec": 33.0,
+        "end_sec": 37.0
+      }
+    ]
+  },
+  "sources": {
+    "miami-syracuse-01.npy": {
+      "game_id": "CxZ_Z98nJ-g",
+      "feature_sha256": "56bc68299041b114fdbe601001ac6bc98632043384f23593891d413b2f7bfff5",
+      "montage_start_sec": 0,
+      "montage_end_sec": 28,
+      "original_game_intervals": [
+        {
+          "start_sec": 286.0,
+          "end_sec": 290.0
+        },
+        {
+          "start_sec": 491.0,
+          "end_sec": 495.0
+        }
+      ]
+    },
+    "miami-syracuse-02.npy": {
+      "game_id": "CxZ_Z98nJ-g",
+      "feature_sha256": "3e300fd85ace99787576022c3ae09ccd9a750563d53c17b087415f51cd5cb760",
+      "montage_start_sec": 28,
+      "montage_end_sec": 56,
+      "original_game_intervals": [
+        {
+          "start_sec": 632.0,
+          "end_sec": 636.0
+        },
+        {
+          "start_sec": 1523.0,
+          "end_sec": 1527.0
+        }
+      ]
+    },
+    "miami-syracuse-03.npy": {
+      "game_id": "CxZ_Z98nJ-g",
+      "feature_sha256": "599ba79fac70325889562e5d8e564c418ad1ad688c5a0c23e02ecf58ceee05cc",
+      "montage_start_sec": 56,
+      "montage_end_sec": 84,
+      "original_game_intervals": [
+        {
+          "start_sec": 2330.0,
+          "end_sec": 2334.0
+        },
+        {
+          "start_sec": 2441.0,
+          "end_sec": 2445.0
+        }
+      ]
+    },
+    "miami-syracuse-04.npy": {
+      "game_id": "CxZ_Z98nJ-g",
+      "feature_sha256": "09259aabfefd0de327219c77f830b35b80134d418bbd71c078c5d78ae19279c4",
+      "montage_start_sec": 84,
+      "montage_end_sec": 112,
+      "original_game_intervals": [
+        {
+          "start_sec": 2504.0,
+          "end_sec": 2508.0
+        },
+        {
+          "start_sec": 2691.0,
+          "end_sec": 2695.0
+        }
+      ]
+    },
+    "miami-syracuse-05.npy": {
+      "game_id": "CxZ_Z98nJ-g",
+      "feature_sha256": "dcad47d1fc8b508f7e7ae82f6b2a93e9b8e7914eda59a97628d83f07ad98b6b1",
+      "montage_start_sec": 112,
+      "montage_end_sec": 154,
+      "original_game_intervals": [
+        {
+          "start_sec": 3144.0,
+          "end_sec": 3148.0
+        },
+        {
+          "start_sec": 3315.0,
+          "end_sec": 3319.0
+        },
+        {
+          "start_sec": 3346.0,
+          "end_sec": 3350.0
+        }
+      ]
+    }
+  }
+}
