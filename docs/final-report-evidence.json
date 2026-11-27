@@ -1,0 +1,912 @@
+{
+  "dataset": {
+    "fps": 2,
+    "partitions": {
+      "train": {
+        "games": 263,
+        "nba": 42,
+        "ncaa": 221,
+        "feature_frames": 2600363,
+        "condensed_replays": 0
+      },
+      "val": {
+        "games": 94,
+        "nba": 18,
+        "ncaa": 76,
+        "feature_frames": 933092,
+        "condensed_replays": 1
+      },
+      "test": {
+        "games": 19,
+        "nba": 0,
+        "ncaa": 19,
+        "feature_frames": 169020,
+        "condensed_replays": 0
+      }
+    }
+  },
+  "validation": {
+    "bb4-three-pointer": {
+      "label_counts": {
+        "train": 4440,
+        "val": 1451,
+        "test": 316
+      },
+      "completed_epochs": 18,
+      "epoch": 9,
+      "threshold": 0.8,
+      "tiou": 0.5,
+      "f1": 0.408107179663346
+    },
+    "bb4-steal": {
+      "label_counts": {
+        "train": 1075,
+        "val": 348,
+        "test": 76
+      },
+      "completed_epochs": 6,
+      "epoch": 2,
+      "threshold": 0.8,
+      "tiou": 0.5,
+      "f1": 0.22977941176470587
+    },
+    "bb4-midrange": {
+      "label_counts": {
+        "train": 981,
+        "val": 445,
+        "test": 58
+      },
+      "completed_epochs": 3,
+      "epoch": 2,
+      "threshold": 0.35,
+      "tiou": 0.5,
+      "f1": 0.10578279266572638
+    },
+    "bb4-fastbreak": {
+      "label_counts": {
+        "train": 1190,
+        "val": 387,
+        "test": 92
+      },
+      "completed_epochs": 6,
+      "epoch": 4,
+      "threshold": 0.5,
+      "tiou": 0.5,
+      "f1": 0.3145258103241297
+    },
+    "bb4-block": {
+      "label_counts": {
+        "train": 983,
+        "val": 370,
+        "test": 68
+      },
+      "completed_epochs": 5,
+      "epoch": 2,
+      "threshold": 0.8,
+      "tiou": 0.5,
+      "f1": 0.07334525939177103
+    },
+    "bb4-dunk": {
+      "label_counts": {
+        "train": 1737,
+        "val": 497,
+        "test": 103
+      },
+      "completed_epochs": 5,
+      "epoch": 2,
+      "threshold": 0.8,
+      "tiou": 0.5,
+      "f1": 0.1700060716454159
+    },
+    "bb4-and1": {
+      "label_counts": {
+        "train": 816,
+        "val": 322,
+        "test": 55
+      },
+      "completed_epochs": 8,
+      "epoch": 2,
+      "threshold": 0.8,
+      "tiou": 0.5,
+      "f1": 0.23894637817497646
+    },
+    "bb4-field-goal": {
+      "label_counts": {
+        "train": 7617,
+        "val": 2613,
+        "test": 509
+      },
+      "completed_epochs": 13,
+      "epoch": 7,
+      "threshold": 0.8,
+      "tiou": 0.5,
+      "f1": 0.44791838077999013
+    }
+  },
+  "and1_ablations": {
+    "bb4-and1": {
+      "layers": 4,
+      "width": 256,
+      "context_seconds": 25,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "early_stopping": "none",
+      "completed_epochs": 8,
+      "epoch": 2,
+      "tiou": 0.5,
+      "f1": 0.23894637817497646
+    },
+    "bb4-and1-16s": {
+      "layers": 4,
+      "width": 256,
+      "context_seconds": 16.0,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "early_stopping": "none",
+      "completed_epochs": 8,
+      "epoch": 3,
+      "tiou": 0.5,
+      "f1": 0.20211515863689777
+    },
+    "bb4-and1-3layer": {
+      "layers": 3,
+      "width": 256,
+      "context_seconds": 25,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "early_stopping": "none",
+      "completed_epochs": 7,
+      "epoch": 3,
+      "tiou": 0.5,
+      "f1": 0.21708542713567838
+    },
+    "bb4-and1-3layer-16s-iou40": {
+      "layers": 3,
+      "width": 256,
+      "context_seconds": 16.0,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "early_stopping": "none",
+      "completed_epochs": 8,
+      "epoch": 2,
+      "tiou": 0.4,
+      "f1": 0.19571045576407506
+    },
+    "bb4-and1-3layer-8s": {
+      "layers": 3,
+      "width": 256,
+      "context_seconds": 8.0,
+      "dropout": 0.1,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "early_stopping": "none",
+      "completed_epochs": 7,
+      "epoch": 2,
+      "tiou": 0.5,
+      "f1": 0.1403846153846154
+    },
+    "bb4-and1-regularized": {
+      "layers": 4,
+      "width": 256,
+      "context_seconds": 25,
+      "dropout": 0.3,
+      "weight_decay": 0.001,
+      "patience": 3,
+      "early_stopping": "validation_f1",
+      "completed_epochs": 7,
+      "epoch": 4,
+      "tiou": 0.5,
+      "f1": 0.20610057708161583
+    },
+    "bb4-and1-small": {
+      "layers": 2,
+      "width": 128,
+      "context_seconds": 25,
+      "dropout": 0.3,
+      "weight_decay": 0.001,
+      "patience": 3,
+      "early_stopping": "validation_f1",
+      "completed_epochs": 7,
+      "epoch": 4,
+      "tiou": 0.5,
+      "f1": 0.14831804281345567
+    }
+  },
+  "early_three_pointer_validation": {
+    "bb1-three-pointer": {
+      "games": 60,
+      "f1": 0.23076923076923075,
+      "frame_accuracy": 0.9791784593509004
+    },
+    "bb2-three-pointer": {
+      "games": 112,
+      "f1": 0.3135135135135135,
+      "frame_accuracy": 0.9786795484043418
+    },
+    "bb3-three-pointer": {
+      "games": 357,
+      "f1": 0.3981994459833795,
+      "frame_accuracy": 0.9819728386911473
+    }
+  },
+  "common_bb2_validation": {
+    "games": 34,
+    "results": {
+      "bb1-three-pointer": 0.23141891891891891,
+      "bb2-three-pointer": 0.3135135135135135
+    }
+  },
+  "nba_validation_subset": {
+    "games": 18,
+    "results": {
+      "bb1-three-pointer": 0.23076923076923075,
+      "bb2-three-pointer": 0.25870646766169153
+    }
+  },
+  "heldout": {
+    "games": 19,
+    "league": "NCAA",
+    "tiou": 0.5,
+    "models": {
+      "bb2-three-pointer": {
+        "validation_threshold": 0.5,
+        "epoch": 7,
+        "reference_intervals": 316,
+        "tp": 109,
+        "fp": 209,
+        "fn": 207,
+        "precision": 0.34276729559748426,
+        "recall": 0.3449367088607595,
+        "f1": 0.34384858044164035,
+        "start_mae_sec": 0.7064220183486238,
+        "end_mae_sec": 0.6192660550458715,
+        "per_game_counts": [
+          [
+            7,
+            6,
+            12
+          ],
+          [
+            7,
+            4,
+            14
+          ],
+          [
+            3,
+            10,
+            6
+          ],
+          [
+            5,
+            30,
+            8
+          ],
+          [
+            0,
+            4,
+            19
+          ],
+          [
+            0,
+            11,
+            9
+          ],
+          [
+            18,
+            7,
+            4
+          ],
+          [
+            6,
+            5,
+            16
+          ],
+          [
+            7,
+            12,
+            9
+          ],
+          [
+            1,
+            4,
+            15
+          ],
+          [
+            7,
+            13,
+            5
+          ],
+          [
+            7,
+            23,
+            13
+          ],
+          [
+            2,
+            3,
+            15
+          ],
+          [
+            10,
+            20,
+            9
+          ],
+          [
+            5,
+            12,
+            12
+          ],
+          [
+            2,
+            4,
+            9
+          ],
+          [
+            7,
+            14,
+            10
+          ],
+          [
+            8,
+            23,
+            8
+          ],
+          [
+            7,
+            4,
+            14
+          ]
+        ]
+      },
+      "bb3-three-pointer": {
+        "validation_threshold": 0.65,
+        "epoch": 9,
+        "reference_intervals": 316,
+        "tp": 146,
+        "fp": 172,
+        "fn": 170,
+        "precision": 0.4591194968553459,
+        "recall": 0.4620253164556962,
+        "f1": 0.4605678233438486,
+        "start_mae_sec": 0.541095890410959,
+        "end_mae_sec": 0.6472602739726028,
+        "per_game_counts": [
+          [
+            14,
+            0,
+            5
+          ],
+          [
+            10,
+            2,
+            11
+          ],
+          [
+            5,
+            6,
+            4
+          ],
+          [
+            7,
+            21,
+            6
+          ],
+          [
+            5,
+            16,
+            14
+          ],
+          [
+            4,
+            11,
+            5
+          ],
+          [
+            14,
+            8,
+            8
+          ],
+          [
+            11,
+            6,
+            11
+          ],
+          [
+            5,
+            3,
+            11
+          ],
+          [
+            6,
+            8,
+            10
+          ],
+          [
+            8,
+            12,
+            4
+          ],
+          [
+            7,
+            11,
+            13
+          ],
+          [
+            6,
+            6,
+            11
+          ],
+          [
+            15,
+            20,
+            4
+          ],
+          [
+            6,
+            11,
+            11
+          ],
+          [
+            2,
+            2,
+            9
+          ],
+          [
+            5,
+            6,
+            12
+          ],
+          [
+            5,
+            17,
+            11
+          ],
+          [
+            11,
+            6,
+            10
+          ]
+        ]
+      },
+      "bb4-three-pointer": {
+        "validation_threshold": 0.8,
+        "epoch": 9,
+        "reference_intervals": 316,
+        "tp": 148,
+        "fp": 160,
+        "fn": 168,
+        "precision": 0.4805194805194805,
+        "recall": 0.46835443037974683,
+        "f1": 0.4743589743589744,
+        "start_mae_sec": 0.5337837837837838,
+        "end_mae_sec": 0.6824324324324325,
+        "per_game_counts": [
+          [
+            9,
+            3,
+            10
+          ],
+          [
+            7,
+            2,
+            14
+          ],
+          [
+            6,
+            10,
+            3
+          ],
+          [
+            8,
+            19,
+            5
+          ],
+          [
+            8,
+            8,
+            11
+          ],
+          [
+            6,
+            11,
+            3
+          ],
+          [
+            15,
+            5,
+            7
+          ],
+          [
+            12,
+            9,
+            10
+          ],
+          [
+            6,
+            3,
+            10
+          ],
+          [
+            6,
+            6,
+            10
+          ],
+          [
+            9,
+            10,
+            3
+          ],
+          [
+            6,
+            9,
+            14
+          ],
+          [
+            5,
+            1,
+            12
+          ],
+          [
+            12,
+            19,
+            7
+          ],
+          [
+            5,
+            14,
+            12
+          ],
+          [
+            2,
+            0,
+            9
+          ],
+          [
+            4,
+            3,
+            13
+          ],
+          [
+            9,
+            16,
+            7
+          ],
+          [
+            13,
+            12,
+            8
+          ]
+        ]
+      },
+      "bb4-field-goal": {
+        "validation_threshold": 0.8,
+        "epoch": 7,
+        "reference_intervals": 509,
+        "tp": 283,
+        "fp": 427,
+        "fn": 226,
+        "precision": 0.39859154929577467,
+        "recall": 0.555992141453831,
+        "f1": 0.46431501230516814,
+        "start_mae_sec": 0.5918727915194346,
+        "end_mae_sec": 0.6325088339222615,
+        "per_game_counts": [
+          [
+            20,
+            18,
+            9
+          ],
+          [
+            13,
+            11,
+            19
+          ],
+          [
+            10,
+            32,
+            8
+          ],
+          [
+            13,
+            24,
+            12
+          ],
+          [
+            14,
+            39,
+            15
+          ],
+          [
+            11,
+            20,
+            8
+          ],
+          [
+            27,
+            21,
+            13
+          ],
+          [
+            19,
+            14,
+            7
+          ],
+          [
+            13,
+            17,
+            17
+          ],
+          [
+            10,
+            20,
+            15
+          ],
+          [
+            15,
+            29,
+            3
+          ],
+          [
+            6,
+            20,
+            25
+          ],
+          [
+            12,
+            24,
+            13
+          ],
+          [
+            23,
+            32,
+            6
+          ],
+          [
+            12,
+            15,
+            12
+          ],
+          [
+            8,
+            15,
+            7
+          ],
+          [
+            13,
+            16,
+            15
+          ],
+          [
+            16,
+            41,
+            13
+          ],
+          [
+            28,
+            19,
+            9
+          ]
+        ]
+      }
+    },
+    "per_game_counts_order": [
+      "tp",
+      "fp",
+      "fn"
+    ],
+    "pairing": "Use the same array index across models for paired resampling.",
+    "paired_bootstrap": {
+      "seed": 2026,
+      "draws": 20000,
+      "differences": {
+        "bb3-three-pointer minus bb2-three-pointer": {
+          "point_difference_pp": 11.671924290220826,
+          "ci_95_pp": [
+            5.660243248710319,
+            17.854362096323868
+          ]
+        },
+        "bb4-three-pointer minus bb3-three-pointer": {
+          "point_difference_pp": 1.379115101512579,
+          "ci_95_pp": [
+            -3.8432249857524647,
+            6.376777439846497
+          ]
+        }
+      }
+    }
+  },
+  "field_goal_training": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7261473593304189,
+      "val_loss": 0.6718311353199854,
+      "f1": 0.4035947712418301
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5888574921066752,
+      "val_loss": 0.7144740141659602,
+      "f1": 0.4336875245966156
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5099864713923122,
+      "val_loss": 0.9742402937259723,
+      "f1": 0.4381594372801875
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.43362664449100197,
+      "val_loss": 0.9691231640958173,
+      "f1": 0.42276631201128057
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.36459632806627773,
+      "val_loss": 1.2553953607637083,
+      "f1": 0.44092570036540807
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.31558186395121507,
+      "val_loss": 1.834889041148517,
+      "f1": 0.4303671849156467
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.27739438640276937,
+      "val_loss": 1.750802333684495,
+      "f1": 0.44791838077999013
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.24668942045755168,
+      "val_loss": 2.115582611378025,
+      "f1": 0.41722520107238603
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2226476890560701,
+      "val_loss": 2.71224094800003,
+      "f1": 0.42400842400842403
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.20303032604547913,
+      "val_loss": 2.5767810128432758,
+      "f1": 0.4111902002979639
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1866284010310011,
+      "val_loss": 2.579830323530782,
+      "f1": 0.4181444838529028
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1731260180604863,
+      "val_loss": 3.4656907899207043,
+      "f1": 0.3982148987298318
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.1609064835608348,
+      "val_loss": 3.3361664447779344,
+      "f1": 0.4
+    }
+  ],
+  "dunk_training": [
+    {
+      "epoch": 1,
+      "train_loss": 0.945170540805198,
+      "val_loss": 0.7797711852713339,
+      "f1": 0.1027900146842878
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7899481395920548,
+      "val_loss": 1.180188614779711,
+      "f1": 0.1700060716454159
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6411064358774157,
+      "val_loss": 2.277948724618658,
+      "f1": 0.15973003374578176
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5267656193580915,
+      "val_loss": 3.0130999043353595,
+      "f1": 0.14674361088211046
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.41678235399823726,
+      "val_loss": 3.437227027277032,
+      "f1": 0.13740458015267176
+    }
+  ],
+  "field_goal_diagnostics": {
+    "fixed_threshold_0.80_tiou_0.33": {
+      "tp": 318,
+      "fp": 392,
+      "fn": 191,
+      "precision": 0.447887323943662,
+      "recall": 0.6247544204322201,
+      "f1": 0.5217391304347826,
+      "start_mae_sec": 0.7185534591194969,
+      "end_mae_sec": 0.7405660377358491
+    },
+    "exploratory_threshold_0.20_tiou_0.50": {
+      "tp": 332,
+      "fp": 790,
+      "fn": 177,
+      "precision": 0.29590017825311943,
+      "recall": 0.6522593320235757,
+      "f1": 0.4071122011036174,
+      "start_mae_sec": 0.6129518072289156,
+      "end_mae_sec": 0.6340361445783133
+    }
+  },
+  "selected_field_goal_timeline": {
+    "game": "Louisville vs. Duke",
+    "excerpt_seconds": [
+      329,
+      540
+    ],
+    "archived_labels": [
+      {
+        "start_sec": 408.0,
+        "end_sec": 412.0
+      },
+      {
+        "start_sec": 496.0,
+        "end_sec": 500.0
+      },
+      {
+        "start_sec": 524.0,
+        "end_sec": 528.0
+      }
+    ],
+    "predictions": [
+      {
+        "start_sec": 337.5,
+        "end_sec": 341.5,
+        "confidence": 0.9716482162475586
+      },
+      {
+        "start_sec": 371.5,
+        "end_sec": 375.5,
+        "confidence": 0.9666171669960022
+      },
+      {
+        "start_sec": 406.5,
+        "end_sec": 410.0,
+        "confidence": 0.9707796573638916
+      },
+      {
+        "start_sec": 496.5,
+        "end_sec": 500.5,
+        "confidence": 0.9307523965835571
+      },
+      {
+        "start_sec": 524.0,
+        "end_sec": 527.5,
+        "confidence": 0.9625605940818787
+      }
+    ]
+  },
+  "exploratory_clip_filter": {
+    "threshold": 0.1,
+    "raw_candidates": 24,
+    "accepted_candidates": 12,
+    "rejected_candidates": 12,
+    "final_clip_count_after_basketball_merging": 11
+  }
+}

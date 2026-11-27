@@ -2,6 +2,8 @@
 
 The BB1–BB4 experiments use a temporal Transformer to detect basketball events from cached ResNet-152/PCA features sampled at 2 FPS. The training recipe predicts event occupancy, start, and end scores. The evaluation scripts match predicted intervals to labels and report event-level precision, recall, and F1 at fixed temporal IoU thresholds.
 
+The [CS230 final report results guide](docs/final-report-results.md) maps the reported experiments to the code, archived metrics, and inputs used to reproduce them.
+
 ## Run with the included real basketball clips
 
 The [Miami vs. Syracuse example](data/miami-syracuse) includes five real ResNet-152/PCA feature arrays and a single [label manifest](data/miami-syracuse/labels.json). Look up an array by its exact filename under `samples`. The timestamps are estimated mid-range jumper intervals relative to the start of that array. The manifest also records the corresponding original game timestamps and each array's checksum. The source footage is the [ACC Digital Network full-game replay](https://www.youtube.com/watch?v=CxZ_Z98nJ-g).
