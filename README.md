@@ -2,9 +2,46 @@
 
 The BB1–BB4 experiments use a temporal Transformer to detect basketball events from cached ResNet-152/PCA features sampled at 2 FPS. The training recipe predicts event occupancy, start, and end scores. The evaluation scripts match predicted intervals to labels and report event-level precision, recall, and F1 at fixed temporal IoU thresholds.
 
-## Train and evaluate on the included samples
+## Train and test with real basketball features
 
-The repo includes five synthetic feature arrays in [`data/`](data) for training and five separate arrays in [`test/`](test) for evaluation. Each array contains 512 float32 values per frame at 2 FPS. The synthetic features contain a planted event signal so you can verify the training and evaluation pipeline on a CPU. Scores on these samples measure recovery of that signal and do not measure accuracy on basketball footage.
+The repo includes archived BB4 field-goal intervals for [ten training and validation games](data/real-labels.json) and [five held-out test games](test/real-labels.json). The same archived BB4 dataset supplies all 15 games. Eight games train the model and two select the checkpoint and detection threshold. These manifests name the original feature arrays and include their SHA-256 checksums. The timestamp boundaries are estimates from the archived annotations. Use the matching cached arrays from the original feature extraction run.
+
+### Set up the split directories
+
+Put the ten cached training and validation arrays and the five cached test arrays into separate directories. Keep the original filenames listed in each manifest. Copy the manifests into those directories as `labels.json`.
+
+```sh
+cp data/real-labels.json /path/to/basketball-train/labels.json
+cp test/real-labels.json /path/to/basketball-test/labels.json
+```
+
+The trainer verifies that the arrays match the checksums in the manifest. The arrays must contain at least 50 frames with 512 float32 values per frame sampled at 2 FPS. Intervals are in seconds from the beginning of each source array.
+
+### Train from scratch
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/run_local_detector.py train \
+  --data-dir /path/to/basketball-train \
+  --checkpoint results/field-goal.pt
+```
+
+The command initializes the temporal Transformer with random weights and trains on CPU. After each epoch, it scores the two validation games at several thresholds. It writes the checkpoint and threshold with the best validation event F1 to `results/field-goal.pt`. Set `--epochs` to change the number of passes over the training data.
+
+### Test the trained model
+
+```sh
+python scripts/run_local_detector.py test \
+  --data-dir /path/to/basketball-test \
+  --checkpoint results/field-goal.pt \
+  --report results/field-goal-test.json
+```
+
+Testing uses the saved validation threshold and reports event precision, recall, and F1 at temporal IoU 0.50. The report includes predicted intervals. The archived manifests include game IDs so the runner can check that training, validation, and testing use distinct games.
+
+## Run the bundled synthetic example
+
+The `train-*.npy` and `test-*.npy` arrays bundled in this repo belong with the default `labels.json` in each directory. They are synthetic and are suitable for checking the code path.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -12,9 +49,7 @@ python scripts/run_local_detector.py train
 python scripts/run_local_detector.py test
 ```
 
-Training starts from random weights and saves `results/example-detector.pt`. Evaluation uses that checkpoint and a fixed threshold on the five held-out test arrays. It prints precision, recall, and F1 and saves predicted intervals and metrics to `results/example-test.json`.
-
-To use your own features, pass `--data-dir` to each command. Give each split its own directory with a [`labels.json`](data/labels.json) file mapping feature filenames to event intervals in seconds. Each array needs at least 50 frames, and both splits must use the same event name. Use `--checkpoint` on both commands to choose a checkpoint path and `--report` on the test command to choose a report path.
+The demo writes `results/example-detector.pt` and `results/example-test.json`.
 
 ## CPU tests
 
@@ -109,8 +144,8 @@ The comparison scripts use the archived experiment names and scratch paths defin
 
 ### `data/` and `test/`
 
-- [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [training labels](data/labels.json).
-- [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [held-out labels](test/labels.json).
+- [`data/`](data) contains `train-01.npy` through `train-05.npy` and the [synthetic training labels](data/labels.json). [Real basketball training labels](data/real-labels.json) use the original cached feature arrays.
+- [`test/`](test) contains `test-01.npy` through `test-05.npy` and the [synthetic held-out labels](test/labels.json). [Real basketball test labels](test/real-labels.json) use the original held-out feature arrays.
 
 ### `tests/`
 

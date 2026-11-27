@@ -1,6 +1,7 @@
 """Train a detector from scratch and evaluate it on labeled local features."""
 
 import argparse
+from copy import deepcopy
 import hashlib
 import io
 import json
@@ -27,6 +28,20 @@ def read_features(directory):
     labels = json.loads((directory / "labels.json").read_text())
     if labels["fps"] != FPS or not labels["samples"]:
         raise ValueError("labels.json must describe labeled feature samples at 2 FPS")
+    sources = labels.get("sources", {})
+    if sources and set(sources) != set(labels["samples"]):
+        raise ValueError("sources must name the same files as samples")
+    source_games = {source["game_id"] for source in sources.values()}
+    validation_ids = labels.get("validation_files", [])
+    training_ids = [name for name in labels["samples"] if name not in validation_ids]
+    if (not training_ids or len(set(validation_ids)) != len(validation_ids)
+            or not set(validation_ids).issubset(labels["samples"])):
+        raise ValueError("validation_files must list unique sample names and leave a nonempty training split")
+    if sources:
+        validation_games = {sources[name]["game_id"] for name in validation_ids}
+        training_games = {sources[name]["game_id"] for name in training_ids}
+        if validation_games & training_games:
+            raise ValueError("A source game appears in both the training and validation splits")
     games = {}
     hashes = set()
     for filename, intervals in labels["samples"].items():
@@ -34,6 +49,9 @@ def read_features(directory):
             raise ValueError(f"Expected a .npy filename in labels.json: {filename}")
         raw = (directory / filename).read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
+        expected = sources.get(filename, {}).get("feature_sha256")
+        if expected and digest != expected:
+            raise ValueError(f"Feature checksum does not match the labels for {filename}")
         if digest in hashes:
             raise ValueError(f"Duplicate feature array: {filename}")
         hashes.add(digest)
@@ -50,13 +68,13 @@ def read_features(directory):
         starts = np.unique(np.r_[np.arange(0, last + 1, STRIDE), last])
         games[filename] = dict(features=features, stamps=stamps, intervals=intervals,
                                targets=targets, mask=mask, starts=starts)
-    return labels["event"], games, hashes
+    return labels["event"], games, hashes, source_games, training_ids, validation_ids
 
 
 def train(args):
-    event, games, hashes = read_features(args.data_dir)
-    positive_mass = sum(game["targets"].sum(axis=0, dtype=np.float64) for game in games.values())
-    frames = sum(len(game["stamps"]) for game in games.values())
+    event, games, hashes, source_games, training_ids, validation_ids = read_features(args.data_dir)
+    positive_mass = sum(games[gid]["targets"].sum(axis=0, dtype=np.float64) for gid in training_ids)
+    frames = sum(len(games[gid]["stamps"]) for gid in training_ids)
     if np.any(positive_mass <= 0) or positive_mass[0] >= frames:
         raise ValueError("Training samples must include event boundaries and background frames")
     weights = torch.tensor((frames - positive_mass) / positive_mass, dtype=torch.float32)
@@ -64,9 +82,17 @@ def train(args):
     model_args = dict(feat_dim=FEATURE_DIM, window_size=WINDOW_SIZE)
     model = TouchdownBoundaryTransformer(**model_args)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
-    dataset = Windows(games, list(games), WINDOW_SIZE)
+    dataset = Windows(games, training_ids, WINDOW_SIZE)
     loader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
+    validation_loader = None
+    if validation_ids:
+        validation_loader = DataLoader(Windows(games, validation_ids, WINDOW_SIZE), batch_size=BATCH_SIZE)
+    best_rank = None
+    best_state = None
+    best_epoch = args.epochs
+    threshold = .5
     for epoch in range(1, args.epochs + 1):
+        model.train()
         total_loss = 0.
         for features, targets, mask in loader:
             optimizer.zero_grad()
@@ -75,31 +101,46 @@ def train(args):
             optimizer.step()
             total_loss += loss.item() * len(features)
         print(f"Epoch {epoch}/{args.epochs}   loss {total_loss / len(dataset):.4f}", flush=True)
+        if validation_loader is not None:
+            metrics, _, _ = evaluate(model, validation_loader, games, validation_ids, torch.device("cpu"), weights)
+            best = metrics["best"]
+            rank = (best["f1"], best["recall"], -metrics["loss"])
+            print(f"Validation F1 {best['f1']:.4f} at threshold {best['threshold']:.2f}", flush=True)
+            if best_rank is None or rank > best_rank:
+                best_rank = rank
+                best_state = deepcopy(model.state_dict())
+                best_epoch = epoch
+                threshold = best["threshold"]
 
     args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(dict(event=event, model_args=model_args, model_state_dict=model.state_dict(),
-                    training_hashes=sorted(hashes), positive_weights=weights, decoding_threshold=.5),
+    torch.save(dict(event=event, model_args=model_args, model_state_dict=best_state if best_state is not None else model.state_dict(),
+                    training_hashes=sorted(hashes), training_game_ids=sorted(source_games),
+                    positive_weights=weights, best_epoch=best_epoch, decoding_threshold=threshold),
                args.checkpoint)
-    print(f"Saved checkpoint trained on {len(games)} feature files to {args.checkpoint}")
+    print(f"Saved epoch {best_epoch} checkpoint trained on {len(training_ids)} feature files to {args.checkpoint}")
 
 
 def test(args):
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
-    event, games, hashes = read_features(args.data_dir)
+    event, games, hashes, source_games, ids, validation_ids = read_features(args.data_dir)
+    if validation_ids:
+        raise ValueError("The test manifest must contain held-out test files only")
     if checkpoint["event"] != event:
         raise ValueError("The test labels must describe the checkpoint's event")
     if hashes.intersection(checkpoint["training_hashes"]):
         raise ValueError("A test feature file duplicates a training feature file")
+    if source_games.intersection(checkpoint.get("training_game_ids", [])):
+        raise ValueError("A source game appears in both the training and test splits")
 
     model = TouchdownBoundaryTransformer(**checkpoint["model_args"])
     model.load_state_dict(checkpoint["model_state_dict"])
-    ids = list(games)
     loader = DataLoader(Windows(games, ids, WINDOW_SIZE), batch_size=BATCH_SIZE)
     metrics, _, predictions = evaluate(
         model, loader, games, ids, torch.device("cpu"), checkpoint["positive_weights"],
         thresholds=(checkpoint["decoding_threshold"],),
     )
-    report = dict(event=event, test_files=ids, loss=metrics["loss"],
+    report = dict(event=event, test_files=ids, test_game_ids=sorted(source_games), loss=metrics["loss"],
+                  best_epoch=checkpoint.get("best_epoch"), threshold=checkpoint["decoding_threshold"],
                   metrics=metrics["best"], predictions=predictions)
     atomic(args.report, report)
     print(json.dumps(dict(test_files=len(ids), precision=metrics["best"]["precision"],
