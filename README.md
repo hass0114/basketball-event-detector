@@ -145,6 +145,12 @@ python scripts/evaluate_basketball_test.py \
 
 Use `prepare_bb4_steal.py` to reproduce the archived steal manifest, or supply the archived manifest directly. The three-pointer recipe takes an existing three-pointer manifest. The warm-start bucket is required for the steal, mid-range, fast-break, block, and dunk recipes.
 
+## Training logs
+
+[`train_logs/`](train_logs) contains one CSV per final BB4 detector: three-pointer, steal, mid-range jumper, fast break, block, dunk/alley-oop, And-1, and pooled field goal. Each row is a completed epoch from the archived full-data run.
+
+The logs include training loss, validation loss, event precision, recall, F1, match counts, and the occupancy threshold selected on validation for that epoch. Metrics use a temporal IoU of 0.50 and are stored as fractions. The row marked `selected_checkpoint=true` is the checkpoint reported in the [final report results guide](docs/final-report-results.md). The logs end at the last completed epoch, which can precede the configured epoch limit.
+
 ## Repository layout
 
 ### `scripts/`
